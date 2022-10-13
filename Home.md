@@ -10,4 +10,4 @@ Suki adds unique performance mechanics specially geared towards getting the most
 
 It also adds various gameplay mechanics <strike>that are disabled by default</strike> [work in progress].
 
-### **See [Quick setup](https://github.com/SuCraft/Suki/wiki/Quick-setup) for a quick setup guide, and [Features](https://github.com/SuCraft/Suki/wiki/Features) for details of every feature.**
+### &#10141; **See [Quick setup](https://github.com/SuCraft/Suki/wiki/Quick-setup) for a quick setup guide, and [Features](https://github.com/SuCraft/Suki/wiki/Features) for details of every feature.**
