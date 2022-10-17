@@ -41,3 +41,5 @@ Suki provides various performance or quality-of-life enhancements that are good 
 ||| `track.limit-by-client-view-distance` | `true` ||
 ||| `track.max` | `11` ||
 ||| `track.per-player` | `true` ||
+
+In addition, Suki allows players to [directly place items into the head slot to wear them](https://github.com/SuCraft/Suki/wiki/Features#place-items-directly-into-head-slot). You may want to give the permission `suki.moreitemsonhead.banner` or `suki.moreitemsonhead.all` to all players.
