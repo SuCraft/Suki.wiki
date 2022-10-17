@@ -6,6 +6,8 @@ Below is a list of all features, organized by their respective configuration opt
 
 ### `view-distance`
 
+Suki can automatically update players' view distances to get the most out of your hardware, and you can easily reach view distances of 32 using normal CPU and RAM!
+
 Global `track.max-total-chunks`
 
 > The maximum number of chunks that can be tracked by all players together. Tracking means: the player will receive entity and block updates from these chunks. A higher value costs more CPU and network bandwidth. `-1` means no limit.
@@ -135,6 +137,31 @@ Global `allow-invalid-client-view-distance`
 > _Default_: `false`
 
 ### Entity activation
+
+### `network-constrained-chunk-sending`
+
+Chunk packets will be interweaved with non-chunk packets to provide a smooth game experience even if the network capacity (of either the server or client) is limited, or if the client's CPU, GPU or RAM loads/renders chunks slowly. This system fully replaces the vanilla packet sending (which is: send all packets in order regardless of type), and cannot be completely turned off.
+
+World `max-chunk-packets-in-transit.target-player-chunk-send-rate-margin-factor`
+
+> The Paper configuration setting `chunk-loading.target-player-chunk-send-rate` will be multiplied by this value to get a target estimation for the network-constrained chunk sending. A higher value means chunks are sent sooner, meaning faster chunk loading, but a higher chance of overloading the network capacity.
+>
+> _Default_: `1.15`\
+> _Recommended_: recommended to keep at `1.15`, but can be changed to between `1.0` (mostly helps clients with bad computer specs or bad connections) and `1.5` (mostly helps clients with good computer specs and connections but high ping - such as on the other side of the world)
+
+Global `assume-packets-in-transit-arrived-after-time`
+
+> Packets will be assumed to have arrived after this time in milliseconds, even if no response has been received.
+> 
+> _Default_: `600`\
+> _Recommended_: the highest ping that you expect your players to normally have - but `600` is a reasonably good guess for most servers
+
+Global `ignore-network-conditions-for-chunks-within-chessboard-distance`
+
+> Chunk packets within this distance of the player will always be instantly sent like vanilla, without being placed in a queue behind non-chunk packets. A value of `-1` means all chunk packets are potentially queued behind non-chunk packets.
+>
+> _Default_: `1`\
+> _Recommended_: `1` is a good default setting, `-1` if your players have very bad computer specs and get screen freeze when teleporting, `2` if your players have good computer specs
 
 ### Networking
 
