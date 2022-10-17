@@ -438,7 +438,7 @@ World `light-if-holding-light`
 
 ### `enchantability`
 
-With these options, some extra enchantment combinations can be allowed.
+With these options, some extra enchantment combinations can be allowed. They can be found in the Global settings file.
 
 _Default_: `false`
 
@@ -543,6 +543,25 @@ Global `move-checks`
 > - `wrongly.vehicle`\
 >   The `Vehicle of <player> moved wrongly` check\
 >   _Default_: `true`
+
+### `hide-game-modes`
+
+Global `replacement`
+
+> The server sends the game mode of every player to all players, including whether they are in creative or spectator mode. You may not want other players to know this if you use creative or spectator mode for moderation purposes. This setting can be used to send a fake game mode instead of the real one. If it is set to `survival`, for example, players will no longer see the italic gray color in the tab list for players who are in spectator mode. If this setting is set to `survival`, the player game mode packet for other players will always be marked "survival".
+>
+> _Default_: `none`\
+> _Recommended_: `none` to disable this feature, or `survival` if you wish to hide that you use creative or spectator mode for moderation purposes\
+> _Possible values_:
+> - `survival`
+> - `creative`
+> - `adventure`
+> - `spectator`
+> - `none` (if the replacement value is `none`, this feature is disabled, and all players receive all real game modes)
+>
+> | Permission | Description | Default |
+> | --- | --- | --- |
+> | `suki.seerealgamemodes` | Players with this permission can always see all real game modes of other players | `op` |
 
 ### `interaction-distance`
 
