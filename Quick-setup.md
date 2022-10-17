@@ -46,7 +46,7 @@ Suki provides various performance or quality-of-life enhancements that are good 
 
 #### Environment variables
 
-It is *highly* recommended to add the [Suki multithreading environment variables](https://github.com/SuCraft/Suki/wiki/Features#accurate-async-cpu-usage) to your startup script.
+It is *highly* recommended to add the [Suki multithreading environment variables](https://github.com/SuCraft/Suki/wiki/Features#accurate-async-cpu-usage) to your startup script. You should also add [Aikar's flags](https://docs.papermc.io/paper/aikars-flags).
 
 #### Permissions
 
