@@ -13,20 +13,20 @@ All other features are disabled by default. Upon running, the configuration file
 Suki provides various performance enhancements that are good to set up right away. The following configuration options are not default, but recommended:\
 (Please see [Features](https://github.com/SuCraft/Suki/wiki/Features) for further details and explanations of these options.)
 
-| File | Option | Recommended value | Notes |
-| --- | --- | --- | --- |
-| Global | | ||
-|| `viewdistance.see.max-total-chunks` | `12500` | Works well for 15 online players and 8GB of RAM, see [details](https://github.com/SuCraft/Suki/wiki/Features#view-distance) |
-|| `viewdistance.track.max-total-chunks` | `2500` | Works well for 15 online players and 4 cores @ 2.0 GHz, see [details](https://github.com/SuCraft/Suki/wiki/Features#view-distance) |
-| World | | ||
-|| `viewdistance.if-can-see-but-not-tracking.send-chunk-refresh` | `false` ||
-|| `viewdistance.load.limit-by-client-view-distance` | `true` ||
-|| `viewdistance.load.limit-by-see-view-distance` | `true` ||
-|| `viewdistance.load.per-player` | `true` ||
-|| `viewdistance.see.limit-by-client-view-distance` | `true` ||
-|| `viewdistance.see.per-player` | `true` ||
-|| `viewdistance.track.limit-by-client-view-distance` | `true` ||
-|| `viewdistance.track.max` | `11` ||
-|| `viewdistance.track.per-player` | `true` ||
+| File | Option | | Recommended value | Notes |
+| --- | --- | --- | --- | --- |
+| Global | | | ||
+|| `viewdistance` | `see.max-total-chunks` | `12500` | Works well for 15 online players and 8GB of RAM, see [details](https://github.com/SuCraft/Suki/wiki/Features#view-distance) |
+||| `track.max-total-chunks` | `2500` | Works well for 15 online players and 4 cores @ 2.0 GHz, see [details](https://github.com/SuCraft/Suki/wiki/Features#view-distance) |
+| World | | | ||
+|| `viewdistance` | `if-can-see-but-not-tracking.send-chunk-refresh` | `false` ||
+||| `load.limit-by-client-view-distance` | `true` ||
+||| `load.limit-by-see-view-distance` | `true` ||
+||| `load.per-player` | `true` ||
+||| `see.limit-by-client-view-distance` | `true` ||
+||| `see.per-player` | `true` ||
+||| `track.limit-by-client-view-distance` | `true` ||
+||| `track.max` | `11` ||
+||| `track.per-player` | `true` ||
 
 ### TODO
