@@ -19,6 +19,8 @@ Suki provides various performance enhancements that are good to set up right awa
 || `view-distance` | `see.max-total-chunks` | `12500` | Works well for 15 online players and 8GB of RAM, see [details](https://github.com/SuCraft/Suki/wiki/Features#view-distance) |
 ||| `track.max-total-chunks` | `2500` | Works well for 15 online players and 4 cores @ 2.0 GHz, see [details](https://github.com/SuCraft/Suki/wiki/Features#view-distance) |
 | World | | | ||
+|| `entity-ticking` | `immune-from-inactive.non-sitting-pets` | `true` ||
+||| `skipped-active-entity-ratio` | `0.25` - `0.75` | Choose a higher value if you currently often experience entity lag, see [details](https://github.com/SuCraft/Suki/wiki/Features#entity-ticking) |
 || `item-pickup` | `hopper.tick-rate` | `20` ||
 ||| `villager.delay-after-drop` | `100` ||
 || `view-distance` | `if-can-see-but-not-tracking.send-chunk-refresh` | `false` ||
