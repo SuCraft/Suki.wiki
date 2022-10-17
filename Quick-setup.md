@@ -21,6 +21,7 @@ Suki provides various performance enhancements that are good to set up right awa
 | World | | | ||
 || `entity-ticking` | `immune-from-inactive.non-sitting-pets` | `true` ||
 ||| `skipped-active-entity-ratio` | `0.25` - `0.75` | Choose a higher value if you currently often experience entity lag, see [details](https://github.com/SuCraft/Suki/wiki/Features#entity-ticking) |
+||| `wake-up-duration-standard-deviation-ratio` | `0.2` ||
 || `item-pickup` | `hopper.tick-rate` | `20` ||
 ||| `villager.delay-after-drop` | `100` ||
 || `view-distance` | `if-can-see-but-not-tracking.send-chunk-refresh` | `false` ||
@@ -32,5 +33,3 @@ Suki provides various performance enhancements that are good to set up right awa
 ||| `track.limit-by-client-view-distance` | `true` ||
 ||| `track.max` | `11` ||
 ||| `track.per-player` | `true` ||
-
-### TODO
