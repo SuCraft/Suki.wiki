@@ -10,6 +10,7 @@ Suki provides many optimization options. If you would like to increase your TPS,
 - Global `view-distance.see.max-total-chunks`
 - World `view-distance.see.per-player`
 - World `view-distance.load.per-player`
+- World `entity-ticking.skipped-active-entity-ratio`
 - World `item-pickup.hopper.tick-rate`
 
 ### `view-distance`
@@ -144,36 +145,53 @@ Global `allow-invalid-client-view-distance`
 >
 > _Default_: `false`
 
-### Entity activation
+### `entity-ticking`
 
-### `network-constrained-chunk-sending`
+Entities are the most CPU-heavy for many servers.
 
-Chunk packets will be interweaved with non-chunk packets to provide a smooth game experience even if the network capacity (of either the server or client) is limited, or if the client's CPU, GPU or RAM loads/renders chunks slowly. This system fully replaces the vanilla packet sending (which is: send all packets in order regardless of type), and cannot be completely turned off.
+In Paper, entities can be 'inactive'. Inactive entities are still updated every tick (to update things like how long they are on fire), but their normal behavior (such as pathfinding) is performed less frequently. Suki provides new options to prevent some entities from becoming 'inactive' (for example, a fox that just started chasing a rabbit, or a sheep that was just sheared). There are also options to skip 'active' entity ticks and wake up entities from inactivity in a smooth fashion.
 
-World `max-chunk-packets-in-transit.target-player-chunk-send-rate-margin-factor`
+World `immune-from-inactive.non-sitting-pets`
 
-> The Paper configuration setting `chunk-loading.target-player-chunk-send-rate` will be multiplied by this value to get a target estimation for the network-constrained chunk sending. A higher value means chunks are sent sooner, meaning faster chunk loading, but a higher chance of overloading the network capacity.
+> Whether all non-sitting pets (such as walking tamed dogs or flying parrots) are immune from being made 'inactive'. (So, if this setting is `true`, they will be *always* active.)
 >
-> _Default_: `1.15`\
-> _Recommended_: recommended to keep at `1.15`, but can be changed to between `1.0` (mostly helps clients with bad computer specs or bad connections) and `1.5` (mostly helps clients with good computer specs and connections but high ping - such as on the other side of the world)
+> _Default_: `false`\
+> _Recommended_: `true` (this prevents some cases of wolves or parrots not following players)
 
-Global `assume-packets-in-transit-arrived-after-time`
+World `immune-from-inactive.sheared-sheep`
 
-> Packets will be assumed to have arrived after this time in milliseconds, even if no response has been received.
+> Whether sheep without wool are immune from being made 'inactive'.
+>
+> _Default_: `true`\
+> _Recommended_: `true` (this prevents sheep not regrowing wool fast enough because they are 'inactive' for a long time)
+
+World `immune-from-inactive.ticks.baby`
+
+> How long (in ticks) babies should be 'active' after being born.
+>
+> _Default_: `5`\
+> _Recommended_: `5`
+
+World `immune-from-inactive.ticks.mob-targeting-mob`
+
+> How long (in ticks) specific aggressive mobs should be when they target another specific mob (for example, a fox targeting a rabbit).
+>
+> _Default_: `0`\
+> _Recommended_:
+> - `0` is best for performance but may make some hunting mobs appear a bit stupid
+> - `20` makes hunting mobs appear smarter but may cause lag if players built farms for that type of mob
+
+World `skipped-active-entity-ratio`
+
+> Paper also skips some behavior for 'active' entities. By default, this is 25% of all active entities. Randomly skipping some active entities in a tick has very little impact on gameplay (since the same update will still be executed in the next tick which is only 50 milliseconds later), but it breaks some vanilla farms that require entities to be updated every tick (typically super compact farms that push armor stands with pistons, or use llamas in boats). Even if the skipped ratio is set to 0% instead of 25%, many of these specific machines will still not work, but you could try if your players complain about machines not working, and you notice they are using entities in their redstone system (typically armor stands or boats).
+>
+> Increasing this value will improve TPS by *a lot*, but setting it too high can appear mobs very nearby the player to be glitchy, or react a bit late to their environment.
 > 
-> _Default_: `600`\
-> _Recommended_: the highest ping that you expect your players to normally have - but `600` is a reasonably good guess for most servers
-
-Global `ignore-network-conditions-for-chunks-within-chessboard-distance`
-
-> Chunk packets within this distance of the player will always be instantly sent like vanilla, without being placed in a queue behind non-chunk packets. A value of `-1` means all chunk packets are potentially queued behind non-chunk packets.
->
-> _Default_: `1`\
-> _Recommended_: `1` is a good default setting, `-1` if your players have very bad computer specs and get screen freeze when teleporting, `2` if your players have good computer specs
-
-### Networking
-
-### Short TPS dips
+> _Default_: `0.25`\
+> _Recommended_:
+> - `0.0` if you want to attempt to fix some entity-ticking dependent mob farms that work in vanilla but not in Paper
+> - `0.25` for default Paper behavior
+> - A higher value if you wish to gain TPS, at the cost of entities appearing a bit glitchy or dumb: it is possible to set this value to anything *strictly below 1*, such as `0.75`, if you want
 
 ### `item-pickup`
 
@@ -230,6 +248,31 @@ World `only-refresh-for-players`
 > _Default_: `false`\
 > _Recommended_: `true`
 
+### `network-constrained-chunk-sending`
+
+Chunk packets will be interweaved with non-chunk packets to provide a smooth game experience even if the network capacity (of either the server or client) is limited, or if the client's CPU, GPU or RAM loads/renders chunks slowly. This system fully replaces the vanilla packet sending (which is: send all packets in order regardless of type), and cannot be completely turned off.
+
+World `max-chunk-packets-in-transit.target-player-chunk-send-rate-margin-factor`
+
+> The Paper configuration setting `chunk-loading.target-player-chunk-send-rate` will be multiplied by this value to get a target estimation for the network-constrained chunk sending. A higher value means chunks are sent sooner, meaning faster chunk loading, but a higher chance of overloading the network capacity.
+>
+> _Default_: `1.15`\
+> _Recommended_: recommended to keep at `1.15`, but can be changed to between `1.0` (mostly helps clients with bad computer specs or bad connections) and `1.5` (mostly helps clients with good computer specs and connections but high ping - such as on the other side of the world)
+
+Global `assume-packets-in-transit-arrived-after-time`
+
+> Packets will be assumed to have arrived after this time in milliseconds, even if no response has been received.
+> 
+> _Default_: `600`\
+> _Recommended_: the highest ping that you expect your players to normally have - but `600` is a reasonably good guess for most servers
+
+Global `ignore-network-conditions-for-chunks-within-chessboard-distance`
+
+> Chunk packets within this distance of the player will always be instantly sent like vanilla, without being placed in a queue behind non-chunk packets. A value of `-1` means all chunk packets are potentially queued behind non-chunk packets.
+>
+> _Default_: `1`\
+> _Recommended_: `1` is a good default setting, `-1` if your players have very bad computer specs and get screen freeze when teleporting, `2` if your players have good computer specs
+
 # Gameplay
 
 ### Survival debug stick
@@ -261,6 +304,15 @@ World `wither`
 > _Default_: `false`
 
 # Other
+
+### `interaction-distance`
+
+World `max`
+
+> The maximum distance that players can reach for interactions. Increasing this value may allow hackers to reach further-away objects, but helps players with bad connections. For example, in vanilla, if a player with lag tries to place a block while moving, the server may cancel the block placement because according to the server the player is already too far away.
+>
+> _Default_: `6.0`\
+> _Recommended_: `6.0` (vanilla) or slightly higher (such as `7.5`) if players fail to place/break blocks while moving due to lag
 
 ### `move-checks`
 
