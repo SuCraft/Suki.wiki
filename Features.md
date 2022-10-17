@@ -315,7 +315,7 @@ Global `if-disabled.use-chat-preview`
 >
 > _Default_: `false`
 
-### Banners in head slot
+### Place items directly into head slot
 
 With Suki, players can place banners and other items/blocks can be directly into the head slot to wear them.
 
