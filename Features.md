@@ -315,6 +315,15 @@ Global `if-disabled.use-chat-preview`
 >
 > _Default_: `false`
 
+### Banners in head slot
+
+With Suki, players can place banners and other items/blocks can be directly into the head slot to wear them.
+
+| Permission | Description | Default |
+| --- | --- | --- |
+| `suki.moreitemsonhead.banner` | Place banners directly into the head slot | `false` |
+| `suki.moreitemsonhead.all` | Place any item/block directly into the head slot | `false` |
+
 ### `difficulty-changes`
 
 World `cave-spiders-have-poison-on-easy-difficulty`
@@ -404,7 +413,7 @@ Suki adds the ability for players to use a [debug stick](https://minecraft.fando
 
 | Permission | Description | Default |
 | --- | --- | --- |
-| `bukkit.debugstick.survivallike` | Use a debug stick in survival mode | `false` |
+| `suki.debugstick.survival` | Use a debug stick in survival mode | `false` |
 
 Global `switch-property-timeout`
 
@@ -413,13 +422,23 @@ Global `switch-property-timeout`
 > _Default_: `300`\
 > _Recommended_: `300`
 
-### Banners in head slot
+### `break-blocks-in-survival`
 
-### Unstrip with bone meal
+World `barrier-if-holding-barrier`
 
-### Difficulty
+> Whether players in survival mode can break barrier blocks if they are already holding a barrier block in their hand.
+>
+> _Default_: `false`
+
+World `light-if-holding-light`
+
+> Whether players in survival mode can break light blocks if they are already holding a light block in their hand.
+>
+> _Default_: `false`
 
 ### Enchantments
+
+### Unstrip with bone meal
 
 ### `mob-spawning`
 
