@@ -4,6 +4,14 @@ Below is a list of all features, organized by their respective configuration opt
 
 # Optimization
 
+Suki provides many optimization options. If you would like to increase your TPS, it is recommended to start with the [recommended setting values](https://github.com/SuCraft/Suki/wiki/Quick-setup#first-things-to-configure). The options that can increase your TPS the most are:
+- Global `view-distance.track.max-total-chunks`
+- World `view-distance.track.per-player`
+- Global `view-distance.see.max-total-chunks`
+- World `view-distance.see.per-player`
+- World `view-distance.load.per-player`
+- World `item-pickup.hopper.tick-rate`
+
 ### `view-distance`
 
 Suki can automatically update players' view distances to get the most out of your hardware, and you can easily reach view distances of 32 using normal CPU and RAM!
@@ -167,6 +175,61 @@ Global `ignore-network-conditions-for-chunks-within-chessboard-distance`
 
 ### Short TPS dips
 
+### `item-pickup`
+
+Hoppers picking up items is intensive for the server, so it is helpful to decrease the frequency at which the necessary checks are performed. This barely affects gameplay in any way, and doensn't break mob farms or redstone machines unless they rely on tick-precise floating item pickups of hoppers (I have never seen such a farm or machine because they would probably not work in vanilla either).
+
+World `hopper.tick-rate`
+
+> How often (in ticks) to tick hoppers to pick up floating items. This does *not* affect hoppers pulling items from container such as chests or other hoppers: it only affects floating items lying on top of them. A higher value can increase TPS if there are a lot of open hoppers (hoppers without a block above them) on the server, because all hoppers that are open on the top will constantly check for floating items (even if there are no items nearby).
+>
+> _Default_: `1`\
+> _Recommended_: `20` (once every second)
+
+World `hopper.minecart-immunity.duration`
+
+> For how long (in ticks) hopper minecarts can ignore `hopper.tick-rate` and pick up items every tick, after items are detected nearby. `-1` disables these extra pickups for hopper minecarts.
+>
+> _Default_: `200`\
+> _Recommended_: `200`
+
+World `hopper.minecart-immunity.detection`
+
+> Settings for the detection of dropped items around hopper minecarts to give them temporary immunity from `hopper.tick-rate` (see `hopper.minecart-immunity.duration`).
+>
+> - `horizontal-distance`\
+>   Max horizontal distance to check for items\
+>   _Default_: `32.0`\
+>   _Recommended_: `32.0`
+> - `vertical-distance`\
+>   Max vertical distance to check for items\
+>   _Default_: `4.0`\
+>   _Recommended_: `4.0`
+> - `max-age`\
+>   Max age (in ticks) of a hopper minecart to gain temporary item pickup limit immunity (`-1` means no age limit)\
+>   _Default_: `1200`\
+>   _Recommended_: `1200`
+> - `tick-rate`\
+>   How often (in ticks) to check for items nearby\
+>   _Default_: `20` (once every second)\
+>   _Recommended_: `20`
+
+World `villager.delay-after-drop`
+
+> For how long (in ticks) items dropped by villagers cannot be picked up. When a villager's inventory is full, they will drop some of their items on the ground, particularly to pass them to other villagers (in the case of farmers). This can lead to multiple villagers constantly throwing food at each other in a villager breeding farm. If this value is `-1`, the vanilla value (which is currently `10`) is used.
+>
+> _Default_: `-1`\
+> _Recommended_: `100` (5 seconds)
+
+### `lootables`
+
+World `only-refresh-for-players`
+
+> Whether to only refresh lootables (such as naturally generated chests) when the contents are checked by a player.
+>
+> _Default_: `false`\
+> _Recommended_: `true`
+
 # Gameplay
 
 ### Survival debug stick
@@ -198,6 +261,32 @@ World `wither`
 > _Default_: `false`
 
 # Other
+
+### `move-checks`
+
+World `too-quickly.self`
+
+> Whether the vanilla `<player> moved too quickly` check is enabled.
+>
+> _Default_: `true`
+
+World `too-quickly.vehicle`
+
+> Whether the vanilla `Vehicle of <player> moved too quickly` check is enabled.
+>
+> _Default_: `true`
+
+World `wrongly.self`
+
+> Whether the vanilla `<player> moved wrongly` check is enabled.
+>
+> _Default_: `true`
+
+World `wrongly.vehicle`
+
+> Whether the vanilla `Vehicle of <player> moved wrongly` check is enabled.
+>
+> _Default_: `true`
 
 ### `relocate-corrupted-chunks`
 
