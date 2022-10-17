@@ -343,6 +343,73 @@ World `wither`
 
 # Other
 
+### `console-logs`
+
+Global `change-invalid-pool-element-level-to-info`
+
+> Whether invalid structure pool element errors are logged using the INFO log level instead of the SEVERE log level. Since these errors cannot usually be solved anyway, it does not make sense to print them to the console in a red color every time.
+>
+> _Default_: `false`\
+> _Recommended_: `true`
+
+Global `chat-messages.empty`
+
+> Whether clients sending empty chat messages is logged to the console. Empty chat messages may be caused by clients using different version (such as when using plugins like ViaVersion, ProtocolSupport or Geyser).
+>
+> _Default_: `true`\
+> _Recommended_: `false`
+
+Global `chat-messages.not-secure`
+
+> Whether clients sending unsigned chat messages is logged to the console.
+>
+> _Default_: `true`\
+> _Recommended_: `false`
+
+Global `invalid-client-view-distance`
+
+> Whether clients sending view distances higher than 127 is logged to the console.
+>
+> _Default_: `true`
+
+Global `invalid-statistics`
+
+> Whether invalid player statistics are logged to the console.
+>
+> _Default_: `true`\
+> _Recommended_: `false`
+
+Global `login-protocol`
+
+> Whether steps of the login protocol are logged to the console. This is only for plugin development purposes.
+>
+> - `packets.handshake`\
+>   The serverbound [Handshake](https://wiki.vg/Protocol#Handshake) packet\
+>   _Default_: `false`
+> - `packets.login-start`\
+>   The serverbound [Login Start](https://wiki.vg/Protocol#Login_Start) packet\
+>   _Default_: `false`
+> - `packets.set-compression`\
+>   The clientbound [Set Compression](https://wiki.vg/Protocol#Set_Compression) packet\
+>   _Default_: `false`
+
+Global `move-checks`
+
+> Whether players failing [move checks](https://github.com/SuCraft/Suki/wiki/Features#move-checks) is logged to the console.
+>
+> - `too-quickly.self`\
+>   The `<player> moved too quickly` check\
+>   _Default_: `true`
+> - `too-quickly.vehicle`\
+>   The `Vehicle of <player> moved too quickly` check\
+>   _Default_: `true`
+> - `wrongly.self`\
+>   The `<player> moved wrongly` check\
+>   _Default_: `true`
+> - `wrongly.vehicle`\
+>   The `Vehicle of <player> moved wrongly` check\
+>   _Default_: `true`
+
 ### `interaction-distance`
 
 World `max`
