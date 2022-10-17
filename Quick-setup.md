@@ -13,6 +13,8 @@ All other features are disabled by default. Upon running, the configuration file
 Suki provides various performance or quality-of-life enhancements that are good to set up right away. The following configuration options are not default, but recommended:\
 (Please see [Features](https://github.com/SuCraft/Suki/wiki/Features) for further details and explanations of these options.)
 
+#### Options
+
 | File | Option | | Recommended value | Notes |
 | --- | --- | --- | --- | --- |
 | Global | | | ||
@@ -41,5 +43,11 @@ Suki provides various performance or quality-of-life enhancements that are good 
 ||| `track.limit-by-client-view-distance` | `true` ||
 ||| `track.max` | `11` ||
 ||| `track.per-player` | `true` ||
+
+#### Environment variables
+
+It is *highly* recommended to add the [Suki multithreading environment variables](https://github.com/SuCraft/Suki/wiki/Features#accurate-async-cpu-usage) to your startup script.
+
+#### Permissions
 
 In addition, Suki allows players to [directly place items into the head slot to wear them](https://github.com/SuCraft/Suki/wiki/Features#place-items-directly-into-head-slot). You may want to give the permission `suki.moreitemsonhead.banner` or `suki.moreitemsonhead.all` to players.
