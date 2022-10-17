@@ -442,7 +442,22 @@ With these options, some extra enchantment combinations can be allowed.
 
 _Default_: `false`
 
-### Unstrip with bone meal
+### `bone-meal-regrows-bark`
+
+World `enabled`
+
+> If this setting is `true`, stripped logs and wood can be unstripped by using bone meal on them.
+>
+> _Default_: `false`
+
+World `bone-meal-is-used-up-chance`
+
+> (Only if `enabled` is `true`)
+>
+> The probability that the bone meal item is used up when a log is unstripped.
+>
+> _Default_: `1.0`\
+> _Recommended_: I personally find `1.0` a bit too expensive, and to promote decoration, I use `0.125` (and if you want to make it free to unstrip logs, you can use `0.0`)
 
 ### `mob-spawning`
 
