@@ -298,7 +298,7 @@ Global `ignore-network-conditions-for-chunks-within-chessboard-distance`
 
 Global `enabled`
 
-> Whether signed chat can be used. If `false`, everything related to message signing and message reporting is disabled.
+> Whether signed chat can be used. If `false`, everything related to message signing and message reporting is disabled (all messages are sent to the client using system chat).
 >
 > _Default_: `true`\
 > _Recommended_: `true` if you wish players to be able to report messages to Microsoft, `false` if you wish to disable reports to Microsoft
@@ -315,7 +315,103 @@ Global `if-disabled.use-chat-preview`
 >
 > _Default_: `false`
 
-### Survival debug stick
+### `difficulty-changes`
+
+World `cave-spiders-have-poison-on-easy-difficulty`
+
+> Normally cave spiders inflict poison on Normal and Hard difficulties. If this setting is `true`, they also inflict poison on Easy difficulty.
+>
+> _Default_: `false`
+
+World `lightning-spawns-fire`
+
+> Normally lightning can create fire when it strikes (on every difficulty). If this setting is `false`, lightning strikes will not create fire.
+>
+> _Default_: `true`
+
+World `minimum-health-after-starving`
+
+> If a player is starving (has an empty hunger bar), they will lose health until they reach a certain minimum. The minimum depends on the game difficulty. This setting will override the vanilla minimum health. For example, a value of `10.0` means that players will not lose health because of starving when they have 5 hearts or less (1 heart = 2.0 health). A value of `-1.0` means the vanilla difficulty-based value is used.
+>
+> _Default_: `-1.0`
+
+World `players-share-villager-gossips.positive.always`
+
+> Players can gain a reputation from villagers in several ways. Curing a zombie villager gives the player a positive reputation, which gives the player discounts. If this setting is `true`, the discounts also apply to other players: so if player A cures a zombie villager, player B can also use the discounts afterwards. This is useful on survival servers where players team together.
+>
+> _Default_: `false`
+> _Recommended_: `true` for friendly survival servers, `false` otherwise
+
+World `raids-are-always-hard`
+
+> If this setting is `true`, all raids will have waves as if the game difficulty was set to Hard. This means that even if the difficulty is Easy or Normal, raids will always have more enemies and include evokers. This is useful for enabling raid farms on a server that is on Easy difficulty.
+>
+> _Default_: `false`
+
+World `spiders-with-effects-on-all-difficulties`
+
+> Spiders can spawn with potion effects on Hard difficulty. If this setting is `true`, spiders can also spawn with potion effects on Easy and Normal difficulty.
+>
+> _Default_: `false`
+
+World `villager-reputation-changes`
+
+> Villager reputation changes when a player interacts with a villager or something around it. A positive reputation lowers prices, and a negative reputation increases prices. The following settings determine how much a player's positive, negative or 'trading' (a category for temporary discounts after trading) reputation changes from certain events.
+>
+> - `cured`\
+>   The reputation change when curing a zombie villager
+>   - `major-positive`\
+>     Permanent positive reputation gain\
+>     _Default_: `20`
+>   - `minor-positive`\
+>     Temporary positive reputation gain\
+>     _Default_: `25`
+> - `trading.trading`\
+>   The very temporary positive reputation gain when trading with a villager\
+>   _Default_: `2`
+> - `villager-hurt`\
+>   The reputation change when inflicting damage onto a villager
+>   - `major-negative`\
+>     Permanent negative reputation gain\
+>     _Default_: `0`
+>   - `minor-negative`\
+>     Temporary negative reputation gain\
+>     _Default_: `25`
+> - `villager-killed`\
+>   The reputation change when killing a villager
+>   - `major-negative`\
+>     Permanent negative reputation gain\
+>     _Default_: `25`
+>   - `minor-negative`\
+>     Temporary negative reputation gain\
+>     _Default_: `0`
+
+World `wither-effect-from-wither-skulls-on-easy-difficulty`
+
+> Wither skulls inflict the wither potion effect on Normal and Hard difficulties. If this setting is `true`, wither skulls also inflict the wither potion effect on Easy difficulty.
+>
+> _Default_: `false`
+
+World `zombie-reinforcements-on-all-difficulties`
+
+> Zombies can call for reinforcements on Normal and Hard difficulties. This means that a zombie being attacked causing multiple new zombies to spawn somewhere nearby. If this setting is `true`, zombies can also call for reinforcements on Easy difficulty.
+>
+> _Default_: `false`
+
+### `survival-debug-stick`
+
+Suki adds the ability for players to use a [debug stick](https://minecraft.fandom.com/wiki/Debug_Stick) in survival mode. This only works for a limited number of block properties that are compatible with survival mode, such as changing the visual lit state of a furnace or the rotation of logs or stairs.
+
+| Permission | Description | Default |
+| --- | --- | --- |
+| `bukkit.debugstick.survivallike` | Use a debug stick in survival mode | `false` |
+
+Global `switch-property-timeout`
+
+> Timeout (in milliseconds) between changing the block property being edited when left-clicking with the debug stick.
+>
+> _Default_: `300`\
+> _Recommended_: `300`
 
 ### Banners in head slot
 
@@ -503,7 +599,7 @@ Global `show-legacy-asterisk`
 
 World `enabled`
 
-> Whether chunks are relocated when data corruption is detected. This is `true` in Paper.
+> Whether chunks are relocated when data corruption is detected. This is `true` in Paper. Setting this to `false` prevents staggered terrain after data corruption.
 >
 > _Default_: `true`\
 > _Recommended_: `false`
