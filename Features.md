@@ -352,6 +352,41 @@ World `max`
 > _Default_: `6.0`\
 > _Recommended_: `6.0` (vanilla) or slightly higher (such as `7.5`) if players fail to place/break blocks while moving due to lag
 
+### `keepalive`
+
+Global `send-interval`
+
+> How often (in milliseconds) to send a [Keep Alive](https://wiki.vg/Protocol#Keep_Alive_.28clientbound.29) packet.
+>
+> _Default_: `15000`\
+> _Recommended_: `3000`
+
+Global `kick-player-for`
+
+> Whether to kick players for failing to respond to a Keep Alive packet correctly. Setting these to `false` will prevent players that have unstable or bad connections from getting suddenly `Timed out` for seemingly no reason.
+>
+> - `late-response`\
+>   Whether to kick players for responding to a Keep Alive packet too late\
+>   _Default_: `true`\
+>   _Recommended_: `false`
+> - `unexpected-response`\
+>   Whether to kick players for sending a Keep Alive response when none was expected\
+>   _Default_: `true`\
+>   _Recommended_: `false`
+> - `wrong-response-id`\
+>   Whether to kick players for sending a Keep Alive response with the wrong id\
+>   _Default_: `true`\
+>   _Recommended_: `false`
+
+### `login-protocol`
+
+Global `slow-login-timeout`
+
+> How long (in milliseconds) the server will wait for clients to prove their authentication status. This is only used if `online-mode` = `true` in `server.properties`.
+>
+> _Default_: `600`\
+> _Recommended_: `600` is good starting value, it can be increased if some of your players are getting a `Took too long to log in` error
+
 ### `move-checks`
 
 World `too-quickly.self`
@@ -390,6 +425,12 @@ Global `hide-if-no-permission`
 > | --- | --- | --- |
 > | `suki.seeplugin.<lowercase alphanumeric plugin name>` | The permission to see a plugin (for example, the permission to see a plugin called Remove5%OfEntities would be `suki.seeplugin.remove5ofentities`) | `op` |
 > | `suki.seeplugin.*` | See all plugins | `op` |
+
+Global `show-legacy-asterisk`
+
+> Whether to show an asterisk (`*`) in the `/plugins` list after legacy (old) plugins.
+>
+> _Default_: `true`
 
 ### `relocate-corrupted-chunks`
 
