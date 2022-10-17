@@ -10,12 +10,16 @@ All other features are disabled by default. Upon running, the configuration file
 
 ## First things to configure
 
-Suki provides various performance enhancements that are good to set up right away. The following configuration options are not default, but recommended:\
+Suki provides various performance or quality-of-life enhancements that are good to set up right away. The following configuration options are not default, but recommended:\
 (Please see [Features](https://github.com/SuCraft/Suki/wiki/Features) for further details and explanations of these options.)
 
 | File | Option | | Recommended value | Notes |
 | --- | --- | --- | --- | --- |
 | Global | | | ||
+|| `console-logs` | `change-invalid-pool-element-level-to-info` | `true` ||
+||| `chat-messages.empty` | `false` ||
+||| `chat-messages.not-secure` | `false` ||
+||| `invalid-statistics` | `false` ||
 || `keepalive` | `kick-player-for.late-response` | `false` ||
 ||| `kick-player-for.unexpected-response` | `false` ||
 ||| `kick-player-for.wrong-response-id` | `false` ||
