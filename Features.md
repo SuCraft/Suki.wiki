@@ -258,6 +258,15 @@ World `only-refresh-for-players`
 > _Default_: `false`\
 > _Recommended_: `true`
 
+### `tps-catchup`
+
+Global `max`
+
+> After a drop in TPS, the server can temporarily perform ticks a little bit faster than 20 so that it averages out to 20. This option defines for how long (in milliseconds) the server is allowed to perform ticks faster after a TPS drop.
+>
+> _Default_: `50`\
+> _Recommended_: `50` is usually good, but can be set to a higher value such as `100` if you have some plugins that sometimes suddenly do a lot of work in one tick
+
 ### `network-constrained-chunk-sending`
 
 Chunk packets will be interweaved with non-chunk packets to provide a smooth game experience even if the network capacity (of either the server or client) is limited, or if the client's CPU, GPU or RAM loads/renders chunks slowly. This system fully replaces the vanilla packet sending (which is: send all packets in order regardless of type), and cannot be completely turned off.
@@ -285,6 +294,27 @@ Global `ignore-network-conditions-for-chunks-within-chessboard-distance`
 
 # Gameplay
 
+### `signed-chat`
+
+Global `enabled`
+
+> Whether signed chat can be used. If `false`, everything related to message signing and message reporting is disabled.
+>
+> _Default_: `true`\
+> _Recommended_: `true` if you wish players to be able to report messages to Microsoft, `false` if you wish to disable reports to Microsoft
+
+Global `if-disabled.hide-insecure-popup`
+
+> When signed chat is disabled, the client will show a popup message warning the player. Setting this option to `true` will remove this popup.
+>
+> _Default_: `true`
+
+Global `if-disabled.use-chat-preview`
+
+> When signed chat is disabled, chat preview will indicate to the player that their messages will not be signed. Setting this option to `false` will also disable chat preview when signed chat is disabled. This does *not* affect using the tab key for command completion.
+>
+> _Default_: `false`
+
 ### Survival debug stick
 
 ### Banners in head slot
@@ -292,8 +322,6 @@ Global `ignore-network-conditions-for-chunks-within-chessboard-distance`
 ### Unstrip with bone meal
 
 ### Difficulty
-
-### Strongholds
 
 ### Enchantments
 
@@ -349,6 +377,19 @@ World `wrongly.vehicle`
 > Whether the vanilla `Vehicle of <player> moved wrongly` check is enabled.
 >
 > _Default_: `true`
+
+### `plugins`
+
+Global `hide-if-no-permission`
+
+> Whether to hide plugins from players (in `/plugins`, `/version` and `/help`) if they do not have permission.
+>
+> _Default_: `false`
+>
+> | Permission | Description | Default |
+> | --- | --- | --- |
+> | `suki.seeplugin.<lowercase alphanumeric plugin name>` | The permission to see a plugin (for example, the permission to see a plugin called Remove5%OfEntities would be `suki.seeplugin.remove5ofentities`) | `op` |
+> | `suki.seeplugin.*` | See all plugins | `op` |
 
 ### `relocate-corrupted-chunks`
 
