@@ -10,7 +10,8 @@ All other features are disabled by default. Upon running, the configuration file
 
 ## First things to configure
 
-Suki provides various performance enhancements that are good to set up right away. The following configuration options are not default, but recommended: (Please see [Features](https://github.com/SuCraft/Suki/wiki/Features) for further details and explanations of these options.)
+Suki provides various performance enhancements that are good to set up right away. The following configuration options are not default, but recommended:\
+(Please see [Features](https://github.com/SuCraft/Suki/wiki/Features) for further details and explanations of these options.)
 
 | File | Option | Recommended value | Notes |
 | --- | --- | --- | --- |
