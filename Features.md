@@ -193,6 +193,13 @@ World `skipped-active-entity-ratio`
 > - `0.25` for default Paper behavior
 > - A higher value if you wish to gain TPS, at the cost of entities appearing a bit glitchy or dumb: it is possible to set this value to anything *strictly below 1*, such as `0.75`, if you want
 
+World `wake-up-duration-standard-deviation-ratio`
+
+> Inactive entities are periodically waken up to an 'active' state temporarily. In Paper, many inactive entities of the same type or woken up at the same time. This can look really strange: a whole group of villagers stands still for a while and then all at the same time start walking somewhere. This option will add some variance to the time after which entities are woken up, which makes entities much more realistic and independent. A value of `0.0` means no change to Paper behavior. This value should never be set higher than `0.5`.
+>
+> _Default_: `0.0`\
+> _Recommended_: `0.2`
+
 ### `item-pickup`
 
 Hoppers picking up items is intensive for the server, so it is helpful to decrease the frequency at which the necessary checks are performed. This barely affects gameplay in any way, and doensn't break mob farms or redstone machines unless they rely on tick-precise floating item pickups of hoppers (I have never seen such a farm or machine because they would probably not work in vanilla either).
