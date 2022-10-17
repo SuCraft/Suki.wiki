@@ -16,10 +16,12 @@ Suki provides various performance enhancements that are good to set up right awa
 | File | Option | | Recommended value | Notes |
 | --- | --- | --- | --- | --- |
 | Global | | | ||
-|| `viewdistance` | `see.max-total-chunks` | `12500` | Works well for 15 online players and 8GB of RAM, see [details](https://github.com/SuCraft/Suki/wiki/Features#view-distance) |
+|| `view-distance` | `see.max-total-chunks` | `12500` | Works well for 15 online players and 8GB of RAM, see [details](https://github.com/SuCraft/Suki/wiki/Features#view-distance) |
 ||| `track.max-total-chunks` | `2500` | Works well for 15 online players and 4 cores @ 2.0 GHz, see [details](https://github.com/SuCraft/Suki/wiki/Features#view-distance) |
 | World | | | ||
-|| `viewdistance` | `if-can-see-but-not-tracking.send-chunk-refresh` | `false` ||
+|| `item-pickup` | `hopper.tick-rate` | `20` ||
+||| `villager.delay-after-drop` | `100` ||
+|| `view-distance` | `if-can-see-but-not-tracking.send-chunk-refresh` | `false` ||
 ||| `load.limit-by-client-view-distance` | `true` ||
 ||| `load.limit-by-see-view-distance` | `true` ||
 ||| `load.per-player` | `true` ||
