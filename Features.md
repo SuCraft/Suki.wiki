@@ -203,6 +203,43 @@ World `wake-up-duration-standard-deviation-ratio`
 > _Default_: `0.0`\
 > _Recommended_: `0.2`
 
+### Accurate async CPU usage
+
+Suki adds a environment variables that give you full control over the number of CPU cores/threads used for async tasks, such as chunk loading, entity tracking and async plugin tasks. They should be added to your current script to start the server.
+
+> For example, if your current script is `java -Xms10G -Xmx10G -jar server.jar`, and you wish to add the variable `suki.systemcpus.forexecutors` with value `4`, replace the script line with: `java -Xms10G -Xmx10G -Dsuki.systemcpus.forexecutors=4 -jar server.jar`
+
+Setting these environment variables to their recommended values is highly recommended.
+
+Note that the recommended setting depends on the number of CPU cores and CPU threads you have. These numbers may be different. For example:
+| CPU | Number of CPU cores | Number of CPU threads |
+| --- | --- | --- |
+| AMD Ryzen 7 5800X | 6 | 12 |
+| Oracle Cloud free tier Ampere instance | 4 | 4 |
+
+The environment variables to set:
+
+- `suki.systemcpus.forexecutors`\
+  The number of CPU cores assumed for the main thread and async chunk loading combined.\
+  _Default_: `<number of CPU threads> / 2`\
+  _Recommended_: `<number of CPU cores>`
+- `suki.threads.asyncexecutor`\
+   The number of threads used by the async task executor.\
+  _Default_: `4`\
+  _Recommended_: `<number of CPU cores>`
+- `suki.threads.tracker`\
+  The number of threads used by the async entity tracker.\
+  _Default_: `4`\
+  _Recommended_: `<number of CPU cores>`
+- `suki.threads.upgradeworld`\
+  The number of threads used to upgrade chunks from older versions.\
+  _Default_: `<number of CPU threads> * ⅜`\
+  _Recommended_: at least `1`, if you have 5 or less CPU cores: `2`, if you have 6+ CPU cores: `<number of CPU cores> / 2`
+- `suki.threads.levelexecutor`\
+  The number of threads to execute tasks on when a chunk is loaded for a world, or `-1` to disable this feature.\
+  _Default_: `-1`\
+  _Recommended_: `-1` (using this feature is risky: it can cause large TPS spikes when players join or teleport)
+
 ### `item-pickup`
 
 Hoppers picking up items is intensive for the server, so it is helpful to decrease the frequency at which the necessary checks are performed. This barely affects gameplay in any way, and doensn't break mob farms or redstone machines unless they rely on tick-precise floating item pickups of hoppers (I have never seen such a farm or machine because they would probably not work in vanilla either).
