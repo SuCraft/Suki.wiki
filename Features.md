@@ -5,13 +5,16 @@ Below is a list of all features, organized by their respective configuration opt
 # Optimization
 
 Suki provides many optimization options. If you would like to increase your TPS, it is recommended to start with the [recommended setting values](https://github.com/SuCraft/Suki/wiki/Quick-setup#first-things-to-configure). The options that can increase your TPS the most are:
-- Global `view-distance.track.max-total-chunks`
-- World `view-distance.track.per-player`
-- Global `view-distance.see.max-total-chunks`
-- World `view-distance.see.per-player`
-- World `view-distance.load.per-player`
-- World `entity-ticking.skipped-active-entity-ratio`
-- World `item-pickup.hopper.tick-rate`
+- [`view-distance`](https://github.com/SuCraft/Suki/wiki/Features#view-distance):
+  - `track.max-total-chunks`
+  - `track.per-player`
+  - `see.max-total-chunks`
+  - `see.per-player`
+  - `load.per-player`
+- [`entity-ticking`](https://github.com/SuCraft/Suki/wiki/Features#entity-ticking):
+  - `skipped-active-entity-ratio`
+- [`item-pickup`](https://github.com/SuCraft/Suki/wiki/Features#item-pickup):
+  - `hopper.tick-rate`
 
 ### `view-distance`
 
