@@ -292,6 +292,15 @@ Global `ignore-network-conditions-for-chunks-within-chessboard-distance`
 > _Default_: `1`\
 > _Recommended_: `1` is a good default setting, `-1` if your players have very bad computer specs and get screen freeze when teleporting, `2` if your players have good computer specs
 
+### `prevent-block-update-client-lag`
+
+World `enabled`
+
+> Too many block updates (which can be caused by big machines with many pistons, for example) can cause the client FPS to drop due to the CPU and GPU not being able to keep up with loading and rendering the new block states. If this setting is `true`, large amounts of block update packets will be spread over time, and some duplicate block update packets will not be sent. This helps players with bad clients who get FPS drops when near to piston redstone machines. This feature is not perfect, and ghost blocks can appear if too many pistons push and pull a piston that is pointed in a different direction.
+>
+> _Default_: `false`\
+> _Recommended_: `false`
+
 # Gameplay
 
 ### `signed-chat`
