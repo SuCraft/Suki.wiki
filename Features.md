@@ -153,3 +153,30 @@ Global `allow-invalid-client-view-distance`
 ### Strongholds
 
 ### Enchantments
+
+### `mob-spawning`
+
+World `all-nether-bricks-count-as-fortress`
+
+> If `true`, mobs that normally only spawn in Nether fortresses can spawn on Nether bricks anywhere in the Nether.
+>
+> _Default_: `false`
+
+### `never-despawn-entities-due-to-distance`
+
+World `wither`
+
+> If `true`, a Wither will never despawn just because all players are far away.
+>
+> _Default_: `false`
+
+# Other
+
+### `relocate-corrupted-chunks`
+
+World `enabled`
+
+> Whether chunks are relocated when data corruption is detected. This is `true` in Paper.
+>
+> _Default_: `true`\
+> _Recommended_: `false`
