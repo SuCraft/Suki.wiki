@@ -436,7 +436,11 @@ World `light-if-holding-light`
 >
 > _Default_: `false`
 
-### Enchantments
+### `enchantability`
+
+With these options, some extra enchantment combinations can be allowed.
+
+_Default_: `false`
 
 ### Unstrip with bone meal
 
