@@ -205,7 +205,7 @@ World `wake-up-duration-standard-deviation-ratio`
 
 ### Accurate async CPU usage
 
-Suki adds a environment variables that give you full control over the number of CPU cores/threads used for async tasks, such as chunk loading, entity tracking and async plugin tasks. They should be added to your current script to start the server.
+Suki adds environment variables that give you full control over the number of CPU cores/threads used for async tasks, such as chunk loading, entity tracking and async plugin tasks. They should be added to your current script to start the server, with the prefix `-D`.
 
 > For example, if your current script is `java -Xms10G -Xmx10G -jar server.jar`, and you wish to add the variable `suki.systemcpus.forexecutors` with value `4`, replace the script line with: `java -Xms10G -Xmx10G -Dsuki.systemcpus.forexecutors=4 -jar server.jar`
 
