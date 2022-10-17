@@ -17,8 +17,7 @@ Suki provides various performance or quality-of-life enhancements that are good 
 
 | File | Option | | Recommended value | Notes |
 | --- | --- | --- | --- | --- |
-| Global | | | ||
-|| `console-logs` | `change-invalid-pool-element-level-to-info` | `true` ||
+| Global | `console-logs` | `change-invalid-pool-element-level-to-info` | `true` ||
 ||| `chat-messages.empty` | `false` ||
 ||| `chat-messages.not-secure` | `false` ||
 ||| `invalid-statistics` | `false` ||
@@ -28,8 +27,7 @@ Suki provides various performance or quality-of-life enhancements that are good 
 ||| `send-interval` | `3000` ||
 || `view-distance` | `see.max-total-chunks` | `12500` | Works well for 15 online players and 8GB of RAM, see [details](https://github.com/SuCraft/Suki/wiki/Features#view-distance) |
 ||| `track.max-total-chunks` | `2500` | Works well for 15 online players and 4 cores @ 2.0 GHz, see [details](https://github.com/SuCraft/Suki/wiki/Features#view-distance) |
-| World | | | ||
-|| `entity-ticking` | `immune-from-inactive.non-sitting-pets` | `true` ||
+| World | `entity-ticking` | `immune-from-inactive.non-sitting-pets` | `true` ||
 ||| `skipped-active-entity-ratio` | `0.25` - `0.75` | Choose a higher value if you currently often experience entity lag, see [details](https://github.com/SuCraft/Suki/wiki/Features#entity-ticking) |
 ||| `wake-up-duration-standard-deviation-ratio` | `0.2` ||
 || `item-pickup` | `hopper.tick-rate` | `20` ||
