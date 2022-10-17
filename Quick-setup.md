@@ -16,6 +16,10 @@ Suki provides various performance enhancements that are good to set up right awa
 | File | Option | | Recommended value | Notes |
 | --- | --- | --- | --- | --- |
 | Global | | | ||
+|| `keepalive` | `kick-player-for.late-response` | `false` ||
+||| `kick-player-for.unexpected-response` | `false` ||
+||| `kick-player-for.wrong-response-id` | `false` ||
+||| `send-interval` | `3000` ||
 || `view-distance` | `see.max-total-chunks` | `12500` | Works well for 15 online players and 8GB of RAM, see [details](https://github.com/SuCraft/Suki/wiki/Features#view-distance) |
 ||| `track.max-total-chunks` | `2500` | Works well for 15 online players and 4 cores @ 2.0 GHz, see [details](https://github.com/SuCraft/Suki/wiki/Features#view-distance) |
 | World | | | ||
