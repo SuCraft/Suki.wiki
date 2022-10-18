@@ -295,9 +295,11 @@ World `only-refresh-for-players`
 > _Default_: `false`\
 > _Recommended_: `true`
 
-### `tps-catchup`
+### `tps`
 
-Global `max`
+Global `max-oversleep`
+
+> After a tick has been executed, the server takes some time to perform scheduled tasks that must happen on the main thread. This option is the maximum amount of time (in milliseconds) that can be spent on such tasks. By default, this is exactly as long as 1 tick (`50` milliseconds), which means that if too many tasks are scheduled, and the time is used in full, and the regular tick is also fully used, that the TPS may be reduced to 10 instead of 20.
 
 > After a drop in TPS, the server can temporarily perform ticks a little bit faster than 20 so that it averages out to 20. This option defines for how long (in milliseconds) the server is allowed to perform ticks faster after a TPS drop.
 >
