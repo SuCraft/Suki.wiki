@@ -188,7 +188,7 @@ World `skipped-active-entity-ratio`
 
 > Paper also skips some behavior for 'active' entities. By default, this is 25% of all active entities. Randomly skipping some active entities in a tick has very little impact on gameplay (since the same update will still be executed in the next tick which is only 50 milliseconds later), but it breaks some vanilla farms that require entities to be updated every tick (typically super compact farms that push armor stands with pistons, or use llamas in boats). Even if the skipped ratio is set to 0% instead of 25%, many of these specific machines will still not work, but you could try if your players complain about machines not working, and you notice they are using entities in their redstone system (typically armor stands or boats).
 >
-> Increasing this value will improve TPS by *a lot*, but setting it too high can appear mobs very nearby the player to be glitchy, or react a bit late to their environment.
+> Increasing this value will improve TPS by *a lot*, but setting it too high can make mobs very nearby the player appear to be glitchy, or react a bit late to their environment.
 > 
 > _Default_: `0.25`\
 > _Recommended_:
