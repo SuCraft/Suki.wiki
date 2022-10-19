@@ -42,10 +42,10 @@ The view distance in Suki is spread into 4 different view distances, from low to
 
 With Suki, you can take the following steps to have your players' view distances automatically set and continuously updated:
 1. Set the `simulation-distance` (in `server.properties` (for the whole server) or in `spigot.yml` (per world)) to a value you want (`4` is very optimized, `10` is extremely high).
-2. Estimate the number of chunks your CPU can track. For example, if you currently have `view-distance` set at `10`, and that works well with 100 players, your server can track 100 * (10*2 + 1)² = 44100 chunks. I recommend staying a bit on the safe side, so for example, then set the Suki global configuration `view-distance.track.max-total-chunks` to `20000` (~about half).\
+2. Estimate the number of chunks your CPU can track. For example, if you currently have `view-distance` set at `10`, and that works well with 100 players that are all spread apart, your server can track 100 * (10*2 + 1)² = 44100 chunks. I recommend staying a bit on the safe side because often players stay in the same area, so for example, then set the Suki global configuration `view-distance.track.max-total-chunks` to `15000` (~less than half).\
    Also, set the Suki world configuration `view-distance.track.max` to `11` or less because higher track view distance is usually not needed: clients usually do not render entities far away anyway.
-3. Estimate the number of chunks your RAM can store. For 8GB you can probably do `25000`, with 16GB you can probably do `75000`. set the Suki global configuration `view-distance.see.max-total-chunks` to that value.
-4. Set Suki world configuration `view-distance.*.per-player` and `view-distance.*.limit-by-*-view-distance` options to `true` to enable Suki's automatic view distance adaptation, and prevent unnecessary loading and sending of chunks.
+3. Estimate the number of chunks your RAM can store. For 8GB you can probably do `25000`, with 16GB you can probably do `75000`. Set the Suki global configuration `view-distance.see.max-total-chunks` to that value.
+4. Set the Suki world configuration `view-distance.*.per-player` and `view-distance.*.limit-by-*-view-distance` options to `true` to enable Suki's automatic view distance adaptation, and prevent unnecessary loading and sending of chunks.
 
 If in doubt, reference the details and recommended values below.
 
