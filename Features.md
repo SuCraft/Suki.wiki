@@ -295,9 +295,9 @@ World `only-refresh-for-players`
 > _Default_: `false`\
 > _Recommended_: `true`
 
-### `tps`
+### `tps.oversleep`
 
-Global `oversleep.min`
+Global `min`
 
 > After a tick has been executed, the server takes some time to perform scheduled tasks that must happen on the main thread. This option is the minimum amount of time (in milliseconds) that can be spent on such tasks. If this value is set to `-1`, the vanilla default (`50` milliseconds, which is exactly as long as 1 tick) is used. If too many tasks are scheduled, and the time is used in full, and the regular tick is also fully used, then the TPS may be reduced to 10 due to oversleep. If your timings report shows a large amount of "Server Oversleep", you can consider lowering this value. You should not increase this value above `50`.
 >
