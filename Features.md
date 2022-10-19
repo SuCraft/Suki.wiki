@@ -297,12 +297,14 @@ World `only-refresh-for-players`
 
 ### `tps`
 
-Global `max-oversleep`
+Global `oversleep.min`
 
-> After a tick has been executed, the server takes some time to perform scheduled tasks that must happen on the main thread. This option is the maximum amount of time (in milliseconds) that can be spent on such tasks. By default, this is exactly as long as 1 tick (`50` milliseconds), which means that if too many tasks are scheduled, and the time is used in full, and the regular tick is also fully used, that the TPS may be reduced to 10. If your timings report shows a large amount of "Server Oversleep", you can consider lowering this value. You should not increase this value above `50`.
+> After a tick has been executed, the server takes some time to perform scheduled tasks that must happen on the main thread. This option is the minimum amount of time (in milliseconds) that can be spent on such tasks. If this value is set to `-1`, the vanilla default (`50` milliseconds, which is exactly as long as 1 tick) is used. If too many tasks are scheduled, and the time is used in full, and the regular tick is also fully used, then the TPS may be reduced to 10 due to oversleep. If your timings report shows a large amount of "Server Oversleep", you can consider lowering this value. You should not increase this value above `50`.
 >
-> _Default_: `50`\
-> _Recommended_: `50` is good, but you can consider lower values if you have a large % of "Server Oversleep" in timings (you can try any value between and including `0` and `50`)
+> _Default_: `-1`\
+> _Recommended_: `-1` is okay, but if you have a large % of "Server Oversleep" in timings you can try a value between `0` and `50`, where `20` is a reasonable value to start with:
+> - `0` gives more stable TPS, but some tasks may be delayed for a long time
+> - `50` gives a less stable TPS (can drop to 10), but tasks are executed fairly rapidly
 
 ### `network-constrained-chunk-sending`
 
