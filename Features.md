@@ -22,6 +22,33 @@ Suki provides many optimization options. If you would like to increase your TPS,
 
 Suki can automatically update players' view distances to get the most out of your hardware, and you can easily reach view distances of 32 using normal CPU and RAM!
 
+The view distance in Suki is spread into 4 different view distances, from low to high:
+- The **simulation distance**\
+  This is the distance at which blocks and entities (such as redstone and zombies) will receive ticks, which cause game updates. Outside of this radius, redstone will not be updated. Increasing this distance costs a lot of CPU.\
+  Setting this to `10` gives players a really great experience, but many servers set this to `4` or `5` to save CPU.\
+  The simulation distance is usually the smallest view distance (because of its high CPU cost) but is technically independent (so could be set higher) than the track and see view distance explained below.\
+  Suki does not change the simulation distance from Paper. You can set the `simulation-distance` in `server.properties` (for the whole server) or in `spigot.yml` (per world).
+- The **track view distance**\
+  This is the distance at which players receive the up-to-date version of the world. Within this radius, they can see entities. If blocks change within this radius, the new blocks will instantly be sent to the player (so they can see the change happening in the distance). Outside of this radius, players do not see any entities (just blocks only), and do not receive block changes. Changes to blocks outside this distance will be sent to the player as soon as the player moves closer by and the block is closer than the track view distance.\
+  Increasing this distance costs a bit of CPU (because the server must process and send more updates) and some network bandwidth.
+- The **see view distance**\
+  This is the distance at which players can see blocks. So if the simulation distance and track view distance are both very low, but the see view distance is very high, players can see blocks very far away. A high see view distance improves the experience for players a lot.\
+  A higher see view distance costs almost no CPU, but costs RAM and some network bandwidth.\
+  In Paper, the see view distance is equal to the track view distance. In Suki, the see view distance can be much higher (giving high view distance without high CPU usage).\
+  Note that the see view distance is not the same as the Paper "send view distance" concept for chunk sending, which is actually often *less* than the track view distance and is not relevant for Suki if the `limit-by-client-view-distance` options (explained below) are set to `true`, which is recommended.
+- The **load view distance**\
+  This is the distance around players at which chunks are kept in memory.\
+  For technical reasons, the maximum load view distance is usually: max(simulation distance, see view distance) + 1
+
+With Suki, you can take the following steps to have your players' view distances automatically set and continuously updated:
+1. Set the `simulation-distance` (in `server.properties` (for the whole server) or in `spigot.yml` (per world)) to a value you want (`4` is very optimized, `10` is extremely high).
+2. Estimate the number of chunks your CPU can track. For example, if you currently have `view-distance` set at `10`, and that works well with 100 players, your server can track 100 * (10*2 + 1)² = 44100 chunks. I recommend staying a bit on the safe side, so for example, then set the Suki global configuration `view-distance.track.max-total-chunks` to `20000` (~about half).\
+   Also, set the Suki world configuration `view-distance.track.max` to `11` or less because higher track view distance is usually not needed: clients usually do not render entities far away anyway.
+3. Estimate the number of chunks your RAM can store. For 8GB you can probably do `25000`, with 16GB you can probably do `75000`. set the Suki global configuration `view-distance.see.max-total-chunks` to that value.
+4. Set Suki world configuration `view-distance.*.per-player` and `view-distance.*.limit-by-*-view-distance` options to `true` to enable Suki's automatic view distance adaptation, and prevent unnecessary loading and sending of chunks.
+
+If in doubt, reference the details and recommended values below.
+
 Global `track.max-total-chunks`
 
 > The maximum number of chunks that can be tracked by all players together. Tracking means: the player will receive entity and block updates from these chunks. A higher value costs more CPU and network bandwidth. `-1` means no limit.
