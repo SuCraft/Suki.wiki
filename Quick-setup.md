@@ -25,6 +25,7 @@ Suki provides various performance or quality-of-life enhancements that are good 
 ||| `kick-player-for.unexpected-response` | `false` ||
 ||| `kick-player-for.wrong-response-id` | `false` ||
 ||| `send-interval` | `3000` ||
+|| `tps` | `oversleep.min` | `20` ||
 || `view-distance` | `see.max-total-chunks` | `12500` | Works well for 15 online players and 8GB of RAM, see [details](https://github.com/SuCraft/Suki/wiki/Features#view-distance) |
 ||| `track.max-total-chunks` | `2500` | Works well for 15 online players and 4 cores @ 2.0 GHz, see [details](https://github.com/SuCraft/Suki/wiki/Features#view-distance) |
 | World | `entity-ticking` | `immune-from-inactive.non-sitting-pets` | `true` ||
