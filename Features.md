@@ -15,6 +15,8 @@ Suki provides many optimization options. If you would like to increase your TPS,
   - `skipped-active-entity-ratio`
 - [`item-pickup`](https://github.com/SuCraft/Suki/wiki/Features#item-pickup):
   - `hopper.tick-rate`
+- [`tps.oversleep`](https://github.com/SuCraft/Suki/wiki/Features#tpsoversleep):
+  - `min`
 
 ### `view-distance`
 
