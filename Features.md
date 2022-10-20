@@ -264,6 +264,8 @@ The environment variables to set:
   _Default_: `-1`\
   _Recommended_: `-1` (using this feature is risky: it can cause large TPS spikes when players join or teleport)
 
+In addition to these environment variables, it is also strongly recommended to set `chunk-system.worker-threads` in `paper-global.yml` to `floor(<number of CPU cores> / 2)`. For example, if you have 8 CPU cores and 8 CPU threads, set it to `4`. If this value is `-1` (which is the default), Paper will assume the value `floor(<number of CPU threads> / 4)` which is okay if you have 2 threads per core, but will seriously hurt performance if you have only 1 thread per core.
+
 ### `item-pickup`
 
 Hoppers picking up items is intensive for the server, so it is helpful to decrease the frequency at which the necessary checks are performed. This barely affects gameplay in any way, and doensn't break mob farms or redstone machines unless they rely on tick-precise floating item pickups of hoppers (I have never seen such a farm or machine because they would probably not work in vanilla either).
