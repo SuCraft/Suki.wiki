@@ -15,8 +15,7 @@ Suki provides many optimization options. If you would like to increase your TPS,
   - `skipped-active-entity-ratio`
 - [`item-pickup`](https://github.com/SuCraft/Suki/wiki/Features#item-pickup):
   - `hopper.tick-rate`
-- [`tps.oversleep`](https://github.com/SuCraft/Suki/wiki/Features#tpsoversleep):
-  - `min`
+- [`tps.oversleep`](https://github.com/SuCraft/Suki/wiki/Features#tpsoversleep)
 
 ### `view-distance`
 
@@ -322,14 +321,21 @@ World `only-refresh-for-players`
 
 ### `tps.oversleep`
 
-Global `min`
+After a tick has been executed, the server takes some time to perform scheduled tasks that must happen on the main thread, for example calling plugin events after a chunk has been loaded. This is called 'oversleep'. By default, this can take 50 milliseconds (exactly the length of 1 full tick) from the end of the last tick. If too many tasks are scheduled, and this time is used in full, and the regular tick is also fully used, then the TPS may be reduced to 10 (because half the time is spent on the ticks themselves, and half the time is spent in oversleep). Suki provides configuration to limit the length of the oversleep. Limiting the length of oversleep gives more stable TPS, but some (important) tasks may be delayed for a long time (leading to slow chunk loading, for example).
 
-> After a tick has been executed, the server takes some time to perform scheduled tasks that must happen on the main thread. This option is the minimum amount of time (in milliseconds) that can be spent on such tasks. If this value is set to `-1`, the vanilla default (`50` milliseconds, which is exactly as long as 1 tick) is used. If too many tasks are scheduled, and the time is used in full, and the regular tick is also fully used, then the TPS may be reduced to 10 due to oversleep. If your timings report shows a large amount of "Server Oversleep", you can consider lowering this value. You should not increase this value above `50`.
+Global `planned-after-last-tick-end`
+
+> The minimum amount of time (in milliseconds) planned to be spent on such tasks. If this value is set to `-1`, the vanilla default (`50` milliseconds) is used. If your timings report shows a large amount of "Server Oversleep", you can consider lowering this value. You should usually not increase this value above `50`.
 >
 > _Default_: `-1`\
-> _Recommended_: `-1` is okay, but if you have a large % of "Server Oversleep" in timings you can try a value between `0` and `50`, where `20` is a reasonable value to start with:
-> - `0` gives more stable TPS, but some tasks may be delayed for a long time
-> - `50` gives a less stable TPS (can drop to 10), but tasks are executed fairly rapidly
+> _Recommended_: `-1` is okay, but if you have a large % of "Server Oversleep" in timings you can try a value between `0` and `50`, where `30` is a reasonable value to start with
+
+Global `max-after-next-tick-start`
+
+> The maximum amount of time (in milliseconds) the oversleep tasks can delay the start of the next tick. If this value is set to `-1`, the vanilla default (no limit) is used. If your timings report shows a large amount of "Server Oversleep", you can consider lowering this value. Note that if this value is larger than `planned-after-last-tick-end`, it has no effect.
+>
+> _Default_: `-1`\
+> _Recommended_: `-1` is okay, but if you have a large % of "Server Oversleep" in timings you can try a value between `0` and `50`, where `20` is a reasonable value to start with
 
 ### `network-constrained-chunk-sending`
 
