@@ -1,3 +1,12 @@
+<table align="center"><tr><td>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;🕑&nbsp;&nbsp;&nbsp; This wiki page is <b>out of date</b>,&nbsp;&nbsp;&nbsp;&nbsp;
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; it may not reflect the most recent version&nbsp;&nbsp;&nbsp;&nbsp;
+<br>
+&nbsp;
+</td></tr></table>
+
 Below is a list of all features, organized by their respective configuration options. The configuration for Suki is the same as Paper, and can be found in:
 - Global settings: `config/suki-global.yml`
 - World settings: defaults in `config/suki-world-defaults.yml`, and overriding settings for a specific world can be defined in `<world name>/suki-world.yml`
