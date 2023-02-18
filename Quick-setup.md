@@ -1,6 +1,13 @@
-## First run
+<table align="center"><tr><td>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;🕑&nbsp;&nbsp;&nbsp; This wiki page is <b>out of date</b>,&nbsp;&nbsp;&nbsp;&nbsp;
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; it may not reflect the most recent version&nbsp;&nbsp;&nbsp;&nbsp;
+<br>
+&nbsp;
+</td></tr></table>
 
-Suki can be used as a drop-in replacement for Mirai, Pufferfish or Paper: Suki supports all their features and configuration options.
+## First run
 
 Without configuring anything, the only difference is that plugins can no longer set a per-player view distance. (This is replaced with Suki's [automatic per-player view distance](https://github.com/SuCraft/Suki/wiki/Features#view-distance).)
 
